@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Expense Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+        header {
+            background-color: #121312;
+            padding: 20px;
+            color: white;
+            text-align: center;
+        }
+
+        header nav ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        header nav ul li {
+            display: inline;
+            margin: 0 10px;
+        }
+
+        header nav ul li a {
+            color: rgb(247, 236, 236);
+            text-decoration: none;
+        }
+        .container {
+            width: 80%;
+            margin: 20px auto;
+        }
+        .expense-inputs {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+        .expense-inputs input {
+            padding: 10px;
+            font-size: 16px;
+            width: 100px;
+            text-align: center;
+        }
+        .expense-summary {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+        .expense-summary div {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .chart-container {
+            width: 100%;
+            height: 400px;
+        }
+        .reset-btn {
+            background-color: #050505;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .reset-btn:hover {
+            background-color: #030303;
+        }
+        footer {
+            background-color: #111111;
+            color: white;
+            padding: 40px 0;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .footer-column {
+            flex: 1;
+            padding: 20px;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            color: #d5e7d5;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .footer-column p, .footer-column ul {
+            font-size: 0.9em;
+        }
+
+        .footer-column ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+        }
+
+        .footer-column ul li a:hover {
+            color: #faf4f4;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icon img {
+            width: 30px;
+            height: 30px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .social-icon img:hover {
+            transform: scale(1.1);
+        }
+
+        .footer-bottom {
+            background-color: #0c0c0c;
+            text-align: center;
+            padding: 10px;
+            font-size: 0.9em;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .footer-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-column {
+                min-width: 100%;
+                margin-bottom: 20px;
+            }
+
+            .footer-bottom {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <div class="logo">
+        <h1>Monthly Expenses</h1>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="profile.html">Profile</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="container">
+    <!-- Expense Inputs for each month -->
+    <div class="expense-inputs">
+        <div>
+            <label for="january">January</label><br>
+            <input type="number" id="january" placeholder="0">
+        </div>
+        <div>
+            <label for="february">February</label><br>
+            <input type="number" id="february" placeholder="0">
+        </div>
+        <div>
+            <label for="march">March</label><br>
+            <input type="number" id="march" placeholder="0">
+        </div>
+        <div>
+            <label for="april">April</label><br>
+            <input type="number" id="april" placeholder="0">
+        </div>
+        <div>
+            <label for="may">May</label><br>
+            <input type="number" id="may" placeholder="0">
+        </div>
+        <div>
+            <label for="june">June</label><br>
+            <input type="number" id="june" placeholder="0">
+        </div>
+        <div>
+            <label for="july">July</label><br>
+            <input type="number" id="july" placeholder="0">
+        </div>
+        <div>
+            <label for="august">August</label><br>
+            <input type="number" id="august" placeholder="0">
+        </div>
+        <div>
+            <label for="september">September</label><br>
+            <input type="number" id="september" placeholder="0">
+        </div>
+        <div>
+            <label for="october">October</label><br>
+            <input type="number" id="october" placeholder="0">
+        </div>
+        <div>
+            <label for="november">November</label><br>
+            <input type="number" id="november" placeholder="0">
+        </div>
+        <div>
+            <label for="december">December</label><br>
+            <input type="number" id="december" placeholder="0">
+        </div>
+    </div>
+
+    <div class="expense-summary">
+        <div id="total-expenses">Total: $0</div>
+    </div>
+
+    <div class="chart-container">
+        <canvas id="expenseChart"></canvas>
+    </div>
+
+    <div style="text-align: center;">
+        <button class="reset-btn" id="resetBtn">Reset</button>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-column">
+            <h3>About Us</h3>
+            <p>We track your expenses for better budgeting and savings.</p>
+        </div>
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+                <div class="social-icon"><img src="facebook-icon.png" alt="Facebook"></div>
+                <div class="social-icon"><img src="twitter-icon.png" alt="Twitter"></div>
+                <div class="social-icon"><img src="instagram-icon.png" alt="Instagram"></div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2024 Monthly Expense Tracker. All rights reserved.
+    </div>
+</footer>
+
+<script>
+// JavaScript for Monthly Expense Tracker
+
+const expenseInputs = [
+    'january', 'february', 'march', 'april', 'may', 'june', 
+    'july', 'august', 'september', 'october', 'november', 'december'
+];
+let monthlyExpenses = Array(12).fill(0);
+let totalExpenses = 0;
+
+const expenseChartCanvas = document.getElementById('expenseChart');
+const ctx = expenseChartCanvas.getContext('2d');
+
+// Initialize the chart with a line chart
+const expenseChart = new Chart(ctx, {
+    type: 'line',  // Change to line chart
+    data: {
+        labels: expenseInputs.map(month => month.charAt(0).toUpperCase() + month.slice(1)),
+        datasets: [{
+            label: 'Monthly Expenses ($)',
+            data: monthlyExpenses,
+            backgroundColor: 'rgba(75, 192, 192, 0.5)', // Light color for the line fill
+            borderColor: 'rgba(75, 192, 192, 1)',  // Darker color for the line
+            borderWidth: 2,
+            fill: true, // Fill the area under the line
+            tension: 0.4 // Smoother line
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            x: {
+                title: {
+                    display: true,
+                    text: 'Month'
+                }
+            },
+            y: {
+                title: {
+                    display: true,
+                    text: 'Amount ($)'
+                },
+                min: 0,  // Ensure y-axis starts from 0
+                ticks: {
+                    beginAtZero: true
+                }
+            }
+        }
+    }
+});
+
+// Function to update expenses and chart when user input changes
+function updateExpenses() {
+    totalExpenses = 0;
+
+    // Update monthlyExpenses array based on input
+    expenseInputs.forEach((month, index) => {
+        const input = document.getElementById(month);
+        monthlyExpenses[index] = parseFloat(input.value) || 0; // Use 0 if no value is entered
+        totalExpenses += monthlyExpenses[index];
+    });
+
+    // Update the chart data
+    expenseChart.data.datasets[0].data = monthlyExpenses;
+    expenseChart.update();
+
+    // Update total expenses display
+    document.getElementById('total-expenses').innerText = `Total: $${totalExpenses.toFixed(2)}`;
+}
+
+// Event listeners for input changes
+expenseInputs.forEach(month => {
+    document.getElementById(month).addEventListener('input', updateExpenses);
+});
+
+// Reset Button functionality
+document.getElementById('resetBtn').addEventListener('click', function() {
+    // Reset all inputs to 0
+    expenseInputs.forEach(month => {
+        document.getElementById(month).value = 0;
+    });
+
+    // Reset the chart data
+    monthlyExpenses = Array(12).fill(0);
+    expenseChart.data.datasets[0].data = monthlyExpenses;
+    expenseChart.update();
+
+    // Reset the total expenses
+    totalExpenses = 0;
+    document.getElementById('total-expenses').innerText = `Total: $0`;
+});
+</script>
+
+</body>
+</html>

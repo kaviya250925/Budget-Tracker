@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finally the Wait is Over</title>
+    <!-- Link to Google Font (Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'George', sans-serif; /* Apply stylish font */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: url('https://static.vecteezy.com/system/resources/thumbnails/040/350/162/small_2x/ai-generated-a-future-wedding-couple-photo.jpg'); /* Background image URL */
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+        }
+
+        .content {
+            text-align: center;
+            color: white;
+            font-size: 4em; /* Increase font size for impact */
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 3s forwards;
+        }
+
+        h1 {
+            font-weight: italic;
+            letter-spacing: 2px; /* Add letter-spacing for a more stylish look */
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <h1>Finally, the wait is over</h1>
+    </div>
+    <script>
+        // Ensures the content appears after page load for the animation
+        window.onload = () => {
+            document.querySelector('.content').style.animationPlayState = 'running';
+        };
+    </script>
+</body>
+</html>
